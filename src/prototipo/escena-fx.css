@@ -1,0 +1,90 @@
+/* Luz que sigue al mouse, partículas y piso reflectante de la escena de escritorio. */
+
+.pt-fx {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  --fx-color: 41, 151, 255;
+}
+.pt-fx--pedido,
+.pt-fx--confirmacion {
+  --fx-color: 46, 196, 182;
+}
+.pt-fx--seguimiento {
+  --fx-color: 94, 170, 255;
+}
+.pt-fx__luz {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 720px;
+  height: 720px;
+  margin: -360px 0 0 -360px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(var(--fx-color), 0.2) 0%, rgba(var(--fx-color), 0.07) 35%, transparent 66%);
+  mix-blend-mode: screen;
+  will-change: transform;
+}
+.pt-fx__particulas {
+  position: absolute;
+  inset: -30px;
+}
+.pt-fx__p {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(var(--fx-color), 0.9);
+  box-shadow: 0 0 8px rgba(var(--fx-color), 0.9);
+  opacity: 0;
+  animation: pt-fx-flotar linear infinite;
+}
+.pt-fx__piso {
+  position: absolute;
+  left: 50%;
+  bottom: -18vh;
+  width: 90vw;
+  height: 46vh;
+  margin-left: -45vw;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at 50% 30%, rgba(var(--fx-color), 0.16), transparent 65%);
+  filter: blur(20px);
+}
+.pt-fx__rejilla {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 38vh;
+  background:
+    linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px) 0 0 / 64px 64px,
+    linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px) 0 0 / 64px 64px;
+  transform: perspective(500px) rotateX(62deg);
+  transform-origin: 50% 100%;
+  mask-image: linear-gradient(transparent, #000 60%, transparent);
+  -webkit-mask-image: linear-gradient(transparent, #000 60%, transparent);
+  opacity: 0.6;
+}
+
+@keyframes pt-fx-flotar {
+  0% {
+    transform: translate3d(0, 30px, 0);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.55;
+  }
+  85% {
+    opacity: 0.4;
+  }
+  100% {
+    transform: translate3d(var(--deriva), -160px, 0);
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pt-fx__p {
+    animation: none;
+    opacity: 0.25;
+  }
+}

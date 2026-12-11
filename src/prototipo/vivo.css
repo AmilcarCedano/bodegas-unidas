@@ -1,0 +1,211 @@
+/* Coordinador: mapa en vivo y actividad en tiempo real. */
+
+.pt-vivo,
+.pt-feed {
+  margin-top: 14px;
+  padding: 14px;
+  border-radius: 24px;
+  background: #0f0f11;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.07);
+}
+.pt-vivo__cab {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.pt-vivo__badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: var(--r-pill);
+  background: rgba(46, 196, 182, 0.12);
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--mint);
+  white-space: nowrap;
+}
+.pt-vivo__mapa {
+  border-radius: 18px;
+  overflow: hidden;
+  background: radial-gradient(ellipse at 50% 100%, rgba(0, 113, 227, 0.16), transparent 70%), #08090b;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.05);
+}
+.pt-vivo__mapa svg {
+  width: 100%;
+  height: auto;
+}
+.pt-vivo__zona {
+  stroke-width: 1;
+}
+.pt-vivo__zona--a {
+  fill: rgba(41, 151, 255, 0.06);
+  stroke: rgba(41, 151, 255, 0.2);
+}
+.pt-vivo__zona--b {
+  fill: rgba(46, 196, 182, 0.05);
+  stroke: rgba(46, 196, 182, 0.2);
+}
+.pt-vivo__zona-etq {
+  font-size: 8.5px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  fill: rgba(255, 255, 255, 0.35);
+}
+.pt-vivo__ruta-base {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.06);
+  stroke-width: 3;
+}
+.pt-vivo__ruta {
+  fill: none;
+  stroke: url(#pt-vivo-ruta);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  filter: drop-shadow(0 0 4px rgba(41, 151, 255, 0.7));
+}
+.pt-vivo__pulso {
+  fill: none;
+  stroke-width: 1.6;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: pt-vivo-pulso 2.4s ease-out infinite;
+}
+.pt-vivo__punto {
+  stroke: #08090b;
+  stroke-width: 2;
+}
+.pt-vivo__cod {
+  font-size: 9px;
+  font-weight: 700;
+  fill: #d1d1d6;
+}
+.pt-vivo__cod.is-alerta {
+  fill: var(--coral);
+}
+.pt-vivo__almacen {
+  fill: #f5f5f7;
+}
+.pt-vivo__van-halo {
+  fill: rgba(255, 255, 255, 0.22);
+  filter: blur(2.5px);
+}
+.pt-vivo__leyenda {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  list-style: none;
+  margin: 10px 2px 0;
+  padding: 0;
+  font-size: 12.5px;
+  color: var(--ash);
+}
+.pt-vivo__leyenda li {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.pt-vivo__leyenda i {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+}
+.pt-vivo__leyenda-alm {
+  border-radius: 2px !important;
+  background: #f5f5f7;
+}
+
+/* Actividad */
+.pt-feed__contador {
+  font-size: 12.5px;
+  color: var(--ash);
+  white-space: nowrap;
+}
+.pt-feed__lista {
+  position: relative;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-height: 236px;
+}
+.pt-feed__item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 16px;
+  background: #18181b;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.05);
+}
+.pt-feed__ico {
+  position: relative;
+  flex: none;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--link);
+}
+.pt-feed__item.is-pedido .pt-feed__ico {
+  background: var(--link);
+}
+.pt-feed__item.is-ruta .pt-feed__ico {
+  background: var(--mint);
+}
+.pt-feed__item.is-pago .pt-feed__ico {
+  background: #ffd27a;
+}
+.pt-feed__item.is-alerta .pt-feed__ico {
+  background: var(--coral);
+}
+.pt-feed__item:first-child .pt-feed__ico::after {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  border: 1.5px solid currentColor;
+  color: var(--link);
+  animation: pt-vivo-pulso 1.6s ease-out infinite;
+}
+.pt-feed__txt {
+  display: grid;
+  flex: 1;
+  min-width: 0;
+  font-size: 14px;
+  line-height: 1.3;
+}
+.pt-feed__txt small {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--slate);
+}
+.pt-feed__hora {
+  flex: none;
+  font-size: 12px;
+  color: var(--slate);
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes pt-vivo-pulso {
+  from {
+    transform: scale(1);
+    opacity: 0.9;
+  }
+  to {
+    transform: scale(2.6);
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pt-vivo__pulso,
+  .pt-feed__item:first-child .pt-feed__ico::after {
+    animation: none;
+  }
+}

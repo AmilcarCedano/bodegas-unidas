@@ -1,0 +1,347 @@
+/* Chat de WhatsApp dentro del celular (hoja que sube). */
+
+.pt-chat-velo {
+  position: absolute;
+  inset: 0;
+  z-index: 44;
+  background: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+.pt-chat {
+  position: absolute;
+  inset: 14px 0 0;
+  z-index: 45;
+  display: flex;
+  flex-direction: column;
+}
+.pt-chat__hoja {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  background: #0b141a;
+  border-radius: 22px 22px 0 0;
+  overflow: hidden;
+  box-shadow: 0 -20px 50px rgba(0, 0, 0, 0.7);
+}
+.pt-chat__cab {
+  position: relative;
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 16px 14px 10px 6px;
+  background: #1f2c34;
+  touch-action: none;
+  cursor: grab;
+}
+.pt-chat__asa {
+  position: absolute;
+  top: 6px;
+  left: 50%;
+  width: 38px;
+  height: 4px;
+  margin-left: -19px;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.22);
+}
+.pt-chat__cerrar {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: #e9edef;
+  cursor: pointer;
+}
+.pt-chat__cerrar:hover {
+  background: rgba(255, 255, 255, 0.08);
+}
+.pt-chat__cerrar:focus-visible,
+.pt-chat__cta:focus-visible,
+.pt-wa-btn:focus-visible {
+  outline: 2px solid #25d366;
+  outline-offset: 3px;
+}
+.pt-chat__avatar {
+  flex: none;
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--blue), var(--mint));
+  font-size: 14px;
+  font-weight: 800;
+  color: #fff;
+  letter-spacing: 0.02em;
+}
+.pt-chat__quien {
+  display: grid;
+  min-width: 0;
+  line-height: 1.25;
+}
+.pt-chat__quien b {
+  font-size: 16px;
+  color: #e9edef;
+}
+.pt-chat__quien small {
+  font-size: 12.5px;
+  color: #8696a0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.pt-chat__fondo {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 10px 10px 16px;
+  scrollbar-width: none;
+  overscroll-behavior: contain;
+  background:
+    radial-gradient(circle at 20% 20%, rgba(37, 211, 102, 0.05), transparent 40%),
+    radial-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1.5px) 0 0 / 18px 18px,
+    #0b141a;
+}
+.pt-chat__fondo::-webkit-scrollbar {
+  display: none;
+}
+.pt-chat__fecha {
+  width: fit-content;
+  margin: 4px auto 8px;
+  padding: 4px 12px;
+  border-radius: 8px;
+  background: #182229;
+  font-size: 12px;
+  color: #8696a0;
+}
+.pt-chat__aviso {
+  margin: 0 18px 12px;
+  padding: 6px 10px;
+  border-radius: 8px;
+  background: #182229;
+  font-size: 12px;
+  line-height: 1.35;
+  text-align: center;
+  color: #ffd279;
+}
+.pt-chat__lista {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.pt-chat__msj {
+  position: relative;
+  max-width: 82%;
+  padding: 7px 10px 18px;
+  border-radius: 12px;
+  font-size: 15px;
+  line-height: 1.35;
+  color: #e9edef;
+  box-shadow: 0 1px 1px rgba(0, 0, 0, 0.3);
+}
+.pt-chat__msj p {
+  margin: 0;
+}
+.pt-chat__msj.is-entra {
+  align-self: flex-start;
+  background: #202c33;
+  border-top-left-radius: 4px;
+}
+.pt-chat__msj.is-sale {
+  align-self: flex-end;
+  background: #005c4b;
+  border-top-right-radius: 4px;
+}
+.pt-chat__hora {
+  position: absolute;
+  right: 8px;
+  bottom: 3px;
+  display: inline-flex;
+  gap: 3px;
+  font-size: 11px;
+  color: rgba(233, 237, 239, 0.6);
+}
+.pt-chat__ticks {
+  position: relative;
+  letter-spacing: -3px;
+  padding-right: 3px;
+}
+.pt-chat__ticks i {
+  font-style: normal;
+}
+.pt-chat__ticks-azul {
+  position: absolute;
+  inset: 0;
+  color: #53bdeb;
+  opacity: 0;
+  animation: pt-leido 0.3s ease forwards 0.9s;
+}
+.pt-chat__puntos {
+  display: flex;
+  gap: 4px;
+  padding: 12px 14px;
+}
+.pt-chat__puntos i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #8696a0;
+  animation: pt-punto 1s ease-in-out infinite;
+}
+.pt-chat__puntos i:nth-child(2) {
+  animation-delay: 0.15s;
+}
+.pt-chat__puntos i:nth-child(3) {
+  animation-delay: 0.3s;
+}
+.pt-chat__resumen {
+  min-width: 200px;
+}
+.pt-chat__resumen > b {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 14px;
+  color: #25d366;
+}
+.pt-chat__resumen ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  font-size: 14px;
+}
+.pt-chat__resumen li,
+.pt-chat__total {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  font-variant-numeric: tabular-nums;
+}
+.pt-chat__total {
+  margin-top: 6px;
+  padding-top: 6px;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+.pt-chat__total b {
+  font-size: 17px;
+}
+.pt-chat__ahorro {
+  display: block;
+  margin-top: 2px;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--mint);
+}
+.pt-chat__acciones {
+  display: flex;
+  justify-content: center;
+  margin-top: 14px;
+}
+.pt-chat__cta {
+  position: relative;
+  overflow: hidden;
+  min-height: 46px;
+  padding: 0 22px;
+  border: 0;
+  border-radius: var(--r-pill);
+  background: #25d366;
+  color: #062b17;
+  font-size: 15.5px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 10px 30px -10px rgba(37, 211, 102, 0.8);
+}
+.pt-chat__barra {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px 14px;
+  background: #0b141a;
+}
+.pt-chat__input {
+  flex: 1;
+  padding: 10px 16px;
+  border-radius: var(--r-pill);
+  background: #1f2c34;
+  font-size: 15px;
+  color: #8696a0;
+}
+.pt-chat__mic {
+  flex: none;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: #25d366
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23062b17'%3E%3Crect x='9' y='3' width='6' height='11' rx='3'/%3E%3Cpath d='M6 11a6 6 0 0 0 12 0h-1.6a4.4 4.4 0 0 1-8.8 0zM11.2 17.5h1.6V21h-1.6z'/%3E%3C/svg%3E")
+    center / 22px no-repeat;
+}
+
+/* Botón de WhatsApp en el catálogo */
+.pt-head__acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 8px;
+}
+.pt-head__acciones .pt-link {
+  margin-top: 0;
+}
+.pt-wa-btn {
+  position: relative;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 44px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: var(--r-pill);
+  background: rgba(37, 211, 102, 0.14);
+  color: #4ee68a;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+.pt-wa-btn:hover {
+  background: rgba(37, 211, 102, 0.22);
+}
+
+@keyframes pt-leido {
+  to {
+    opacity: 1;
+  }
+}
+@keyframes pt-punto {
+  0%,
+  60%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.5;
+  }
+  30% {
+    transform: translateY(-4px);
+    opacity: 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pt-chat__puntos i {
+    animation: none;
+  }
+  .pt-chat__ticks-azul {
+    animation: none;
+    opacity: 1;
+  }
+}
